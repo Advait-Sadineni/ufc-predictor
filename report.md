@@ -22,17 +22,17 @@ is a 5-seed bag (adopted Phase 9: CV logloss 0.6571 -> 0.6535). Stack weights
 | Predictor | n | Accuracy | Log loss | Brier | ECE |
 |---|---|---|---|---|---|
 | Stacked ensemble (LGB+XGB+logistic) | 1804 | 0.631 | 0.646 | 0.227 | 0.027 |
-| Ensemble + isotonic | 1804 | 0.620 | 0.656 | 0.230 | 0.049 |
+| Ensemble + isotonic | 1804 | 0.619 | 0.656 | 0.230 | 0.049 |
 | LightGBM | 1804 | 0.629 | 0.649 | 0.228 | 0.037 |
 | XGBoost | 1804 | 0.630 | 0.648 | 0.228 | 0.033 |
 | Logistic regression (full features) | 1804 | 0.614 | 0.651 | 0.230 | 0.049 |
-| Elo only (logistic) | 1804 | 0.559 | 0.677 | 0.242 | 0.042 |
+| Elo only (logistic) | 1804 | 0.559 | 0.677 | 0.242 | 0.045 |
 
 ## The real benchmark — vig-removed closing odds (1182 test fights with odds)
 
 | Predictor | n | Accuracy | Log loss | Brier | ECE |
 |---|---|---|---|---|---|
-| Market (no-vig closing odds) | 1182 | 0.702 | 0.582 | 0.199 | 0.034 |
+| Market (no-vig closing odds) | 1182 | 0.702 | 0.582 | 0.199 | 0.033 |
 | Stacked ensemble | 1182 | 0.643 | 0.632 | 0.221 | 0.039 |
 | Blend: market + model | 1182 | 0.706 | 0.577 | 0.197 | 0.023 | logit blend, model coef=+0.289
 
@@ -75,7 +75,7 @@ and prop markets carry roughly twice the vig of moneylines.
 
 ![Reliability diagram](plots/reliability.png)
 
-ECE (10 equal-count bins): model 0.039, market 0.034.
+ECE (10 equal-count bins): model 0.039, market 0.033.
 Isotonic calibration is reported for completeness; the raw ensemble is already
 close to calibrated.
 
