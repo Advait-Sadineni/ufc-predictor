@@ -11,20 +11,20 @@ decline, layoffs, weight-class changes), rankings, and physical attributes.
 
 **Split:** train ≤ 2023-06-03 (6650 fights), test after
 (1829 fights). LightGBM (best (31, 0.03, 20), cv 0.6535) and XGBoost
-(best (4, 0.03, 5, 0.8, 0.6, 1), cv 0.6553) tuned with 4-fold expanding-window CV inside
+(best (4, 0.03, 5, 0.8, 0.6, 1), cv 0.6551) tuned with 4-fold expanding-window CV inside
 the train period. The stacking combiner, isotonic calibrator, and market blend
 were all fitted on out-of-fold CV predictions only. The LightGBM component
 is a 5-seed bag (adopted Phase 9: CV logloss 0.6571 -> 0.6535). Stack weights
-(LGB, XGB, logistic): [0.42, 0.3, 0.15].
+(LGB, XGB, logistic): [0.51, 0.21, 0.17].
 
 ## Model comparison — full test set (1829 fights)
 
 | Predictor | n | Accuracy | Log loss | Brier | ECE |
 |---|---|---|---|---|---|
-| Stacked ensemble (LGB+XGB+logistic) | 1829 | 0.628 | 0.646 | 0.227 | 0.044 |
-| Ensemble + isotonic | 1829 | 0.623 | 0.664 | 0.231 | 0.053 |
+| Stacked ensemble (LGB+XGB+logistic) | 1829 | 0.628 | 0.646 | 0.227 | 0.043 |
+| Ensemble + isotonic | 1829 | 0.623 | 0.667 | 0.231 | 0.045 |
 | LightGBM | 1829 | 0.631 | 0.649 | 0.228 | 0.046 |
-| XGBoost | 1829 | 0.629 | 0.649 | 0.228 | 0.041 |
+| XGBoost | 1829 | 0.627 | 0.649 | 0.228 | 0.045 |
 | Logistic regression (full features) | 1829 | 0.613 | 0.652 | 0.230 | 0.056 |
 | Elo only (logistic) | 1829 | 0.559 | 0.677 | 0.242 | 0.026 |
 
@@ -33,15 +33,15 @@ is a 5-seed bag (adopted Phase 9: CV logloss 0.6571 -> 0.6535). Stack weights
 | Predictor | n | Accuracy | Log loss | Brier | ECE |
 |---|---|---|---|---|---|
 | Market (no-vig closing odds) | 1182 | 0.703 | 0.582 | 0.199 | 0.036 |
-| Stacked ensemble | 1182 | 0.643 | 0.631 | 0.220 | 0.045 |
-| Blend: market + model | 1182 | 0.701 | 0.577 | 0.197 | 0.038 | logit blend, model coef=+0.292
+| Stacked ensemble | 1182 | 0.643 | 0.630 | 0.220 | 0.043 |
+| Blend: market + model | 1182 | 0.701 | 0.577 | 0.197 | 0.037 | logit blend, model coef=+0.291
 
-**Does the model beat the market?** No. The market's log loss (0.582) beats the model's (0.631).
+**Does the model beat the market?** No. The market's log loss (0.582) beats the model's (0.630).
 
 **Does the model add information beyond the market?** Yes —
 blending model with market gives log loss 0.577 vs 0.582 for the
 market alone. Paired bootstrap on the log-loss difference (market − blend,
-10,000 resamples): 95% CI [+0.0009, +0.0093], blend better in
+10,000 resamples): 95% CI [+0.0008, +0.0095], blend better in
 98.9% of resamples.
 
 This is the expected result for public pre-fight data: closing odds aggregate
@@ -75,7 +75,7 @@ and prop markets carry roughly twice the vig of moneylines.
 
 ![Reliability diagram](plots/reliability.png)
 
-ECE (10 equal-count bins): model 0.045, market 0.036.
+ECE (10 equal-count bins): model 0.043, market 0.036.
 Isotonic calibration is reported for completeness; the raw ensemble is already
 close to calibrated.
 
@@ -86,16 +86,16 @@ close to calibrated.
 Top 10 by permutation importance (mean log-loss increase over 3 shuffles,
 through the full ensemble):
 
-- `age_diff`: +0.0289
-- `red_corner`: +0.0261
-- `td_avg_diff`: +0.0034
-- `form_sapm_diff`: +0.0026
-- `n_fights_diff`: +0.0025
+- `age_diff`: +0.0296
+- `red_corner`: +0.0266
+- `td_avg_diff`: +0.0036
+- `form_sapm_diff`: +0.0027
+- `n_fights_diff`: +0.0026
 - `elo_decline_diff`: +0.0022
-- `elo_diff`: +0.0019
+- `elo_diff`: +0.0020
 - `sapm_diff`: +0.0017
 - `sc_share_diff`: +0.0013
-- `elo_mean`: +0.0009
+- `absorbed_head_share_diff`: +0.0010
 
 ## Negative results (tried and rejected)
 
